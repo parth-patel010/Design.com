@@ -1,0 +1,32 @@
+name: Auto Fetch Google Reviews
+
+on:
+  schedule:
+    # Runs every 2 days at midnight UTC
+    - cron: '0 0 */2 * *'
+  workflow_dispatch: # Allows manual trigger from GitHub Actions tab
+
+jobs:
+  update-reviews:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch Latest Google Reviews
+        run: npm run fetch:reviews
+
+      - name: Commit & push if reviews updated
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/google-reviews.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: auto-update Google reviews [skip ci]" && git push)

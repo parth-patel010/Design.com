@@ -1,0 +1,72 @@
+{
+  "businessName": "PM Web Solutions",
+  "rating": 5,
+  "totalReviews": 6,
+  "cid": "7114340834316294678",
+  "placeId": "ChIJfeIhxX3CQmMRFpp6oEs3u2I",
+  "featureId": "0x6342c27dc521e27d:0x62bb374ba07a9a16",
+  "kgmid": "g/11nw2jc56z",
+  "lastFetched": "2026-11-23T11:25:16.931Z",
+  "reviews": [
+    {
+      "id": "rev-aditya",
+      "name": "Aditya Sekhar",
+      "initials": "AS",
+      "avatarUrl": "/reviews/rev-aditya.png",
+      "badge": "Local Guide • 509 reviews • 145 photos",
+      "timeAgo": "2 months ago",
+      "rating": 5,
+      "reviewText": "Good place for App Website and Social Media",
+      "localAvatarUrl": "/reviews/rev-aditya.png",
+      "remoteAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjWZ-hIL11VCU6FXsH5MzisY_4u8Lcc0TkBbMg7B37ez82MDICa5gQ=w120-h120-p-rp-mo-ba12-br100"
+    },
+    {
+      "id": "rev-suraj",
+      "name": "Suraj Kanojiya",
+      "initials": "SK",
+      "avatarUrl": "/reviews/rev-suraj.png",
+      "badge": "2 reviews",
+      "timeAgo": "2 months ago",
+      "rating": 5,
+      "reviewText": "Very good service",
+      "localAvatarUrl": "/reviews/rev-suraj.png",
+      "remoteAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjXaE851r4qcJ7-347pqT_MmfqoQVWD_v1MLbYhUPfNCTKIU1KWy=w120-h120-p-rp-mo-br100"
+    },
+    {
+      "id": "rev-nitish",
+      "name": "Nitish Kushwaha",
+      "initials": "NK",
+      "avatarUrl": "/reviews/rev-nitish.png",
+      "badge": "2 reviews",
+      "timeAgo": "2 months ago",
+      "rating": 5,
+      "reviewText": "First experience of the company was good",
+      "localAvatarUrl": "/reviews/rev-nitish.png",
+      "remoteAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjWCR7rr0TgmbhLoQrOKmVlshSLfDAZhvx4K48-OVchB75zQogf8=w120-h120-p-rp-mo-br100"
+    },
+    {
+      "id": "rev-sachin",
+      "name": "Sachin Biradar",
+      "initials": "SB",
+      "avatarUrl": "/reviews/rev-sachin.png",
+      "badge": "Verified Client",
+      "timeAgo": "2 months ago",
+      "rating": 5,
+      "reviewText": "Great IT consultancy and web solutions. Extremely prompt responses and top-notch code quality.",
+      "localAvatarUrl": "/reviews/rev-sachin.png",
+      "remoteAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjVO-OCqlN8gp7poNVD-tuMRE6J1Ew0vLCdxBlDybEtHj_YZYH0=w120-h120-p-rp-mo-br100"
+    },
+    {
+      "id": "rev-samarth",
+      "name": "Samarth Bagewadi",
+      "initials": "SB",
+      "avatarUrl": "/reviews/rev-samarth.png",
+      "badge": "1 review • 3 photos",
+      "timeAgo": "2 months ago",
+      "rating": 5,
+      "reviewText": "Excellent support and seamless service. Parth and the team took care of all technical details with great professionalism.",
+      "localAvatarUrl": "/reviews/rev-samarth.png",
+      "remoteAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocIeFeu9cs2_8A1nYQ1cRG3sS4sylCyF-oBOROo4x-67fjykLo4=w120-h120-p-rp-mo-br100"
+    }
+  ]
+}

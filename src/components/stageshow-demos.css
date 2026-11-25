@@ -1,0 +1,102 @@
+/* Stageshow Faux UI - Light Theme Styling for PM Web Solutions Careers Page */
+
+.sales-light-stage .ss-stage,
+.dev-light-stage .ss-stage {
+  --gutter: 14px;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  overflow: hidden;
+}
+
+/* 1. SALES PIPELINE DEMO */
+.sales-light-window,
+.dev-light-window {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.04);
+}
+
+.sales-light-body {
+  padding: 10px 12px;
+}
+
+.sales-light-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(241, 245, 249, 1);
+  background: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.sales-light-row[data-active="true"] {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+/* Satellite Payout Card */
+.sales-satellite-card {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  z-index: 40;
+  width: 185px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 1);
+  box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.15), 0 0 0 1px rgba(15, 23, 42, 0.05);
+}
+
+/* 2. DEVELOPER WORKBENCH DEMO */
+.dev-light-body {
+  padding: 10px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.dev-diff-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+
+/* Satellite Certificate Card */
+.dev-satellite-card {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  z-index: 40;
+  width: 195px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #fed7aa;
+  box-shadow: 0 12px 24px -6px rgba(249, 115, 22, 0.12), 0 0 0 1px rgba(249, 115, 22, 0.1);
+}
+
+/* Responsive compact viewport */
+@media (max-width: 540px) {
+  .sales-light-window,
+  .dev-light-window {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+  }
+  .sales-satellite-card,
+  .dev-satellite-card {
+    right: 10px;
+    bottom: 10px;
+    width: 165px;
+  }
+}
