@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Menu, X } from 'lucide-react'
+import { OptimizedImage } from './OptimizedImage'
 
 interface NavbarProps {
   currentPage?: 'home' | 'process' | 'work' | 'careers'
@@ -119,9 +120,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={(e) => handleLinkClick(e, '#')}
             className="flex items-center gap-2 cursor-pointer"
           >
-            <img
+            <OptimizedImage
               src="/logo.png"
               alt="PM Web Solutions"
+              loading="eager"
               className="h-9 sm:h-10 w-auto object-contain"
             />
           </a>

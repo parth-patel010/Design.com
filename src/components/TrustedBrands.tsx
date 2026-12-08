@@ -1,4 +1,5 @@
 import React from 'react'
+import { OptimizedImage } from './OptimizedImage'
 
 interface BrandItem {
   id: string
@@ -158,13 +159,9 @@ export const TrustedBrands: React.FC = () => {
                     {brand.svg}
                   </div>
                 ) : (
-                  <img
+                  <OptimizedImage
                     src={brand.src}
                     alt={brand.name}
-                    loading="eager"
-                    decoding="async"
-                    width={brand.width}
-                    height={brand.styleHeight}
                     style={{ height: `${brand.styleHeight}px`, width: 'auto' }}
                     className={`object-contain grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-300 ${
                       brand.className || ''
@@ -195,13 +192,9 @@ export const TrustedBrands: React.FC = () => {
                     {brand.svg}
                   </div>
                 ) : (
-                  <img
+                  <OptimizedImage
                     src={brand.src}
                     alt=""
-                    loading="eager"
-                    decoding="async"
-                    width={brand.width}
-                    height={brand.styleHeight}
                     style={{ height: `${brand.styleHeight}px`, width: 'auto' }}
                     className={`object-contain grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-300 ${
                       brand.className || ''
@@ -223,7 +216,7 @@ export const TrustedBrands: React.FC = () => {
           {/* Swastika Innovation Pvt Ltd */}
           <div className="flex flex-col items-center justify-center p-6 rounded-2xl bg-slate-50/70 border border-slate-200/80 hover:border-slate-300 hover:shadow-md transition-all duration-300 group">
             <div className="h-20 sm:h-24 flex items-center justify-center mb-4">
-              <img
+              <OptimizedImage
                 src="/brands/swastika.png"
                 alt="Swastika Innovation Pvt Ltd"
                 className="h-20 sm:h-24 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
@@ -240,7 +233,7 @@ export const TrustedBrands: React.FC = () => {
           {/* Netsec Infotech */}
           <div className="flex flex-col items-center justify-center p-6 rounded-2xl bg-slate-50/70 border border-slate-200/80 hover:border-slate-300 hover:shadow-md transition-all duration-300 group">
             <div className="h-20 sm:h-24 flex items-center justify-center mb-4">
-              <img
+              <OptimizedImage
                 src="/brands/netsec.png"
                 alt="Netsec Infotech"
                 className="h-16 sm:h-20 w-auto object-contain group-hover:scale-105 transition-transform duration-300"

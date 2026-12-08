@@ -1,4 +1,5 @@
 import React from 'react'
+import { OptimizedImage } from './OptimizedImage'
 import { CheckCircle2, ArrowRight, Sparkles } from 'lucide-react'
 import { GoogleReviewsSection } from './GoogleReviewsSection'
 import { ReadyToGrowSection } from './ReadyToGrowSection'
@@ -330,8 +331,8 @@ export const OurWorkPage: React.FC<OurWorkPageProps> = ({ onOpenModal, onNavigat
                         {item.customLogo}
                       </div>
                     ) : (
-                      <img
-                        src={item.logoSrc}
+                      <OptimizedImage
+                        src={item.logoSrc || ''}
                         alt={item.name}
                         className="relative z-10 max-h-24 sm:max-h-28 w-auto max-w-[85%] object-contain group-hover:scale-105 transition-transform duration-300"
                       />

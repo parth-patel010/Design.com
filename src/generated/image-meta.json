@@ -1,0 +1,106 @@
+{
+  "/logo": {
+    "width": 236,
+    "height": 120
+  },
+  "/logo-dark-mode": {
+    "width": 330,
+    "height": 168
+  },
+  "/brands/swastika": {
+    "width": 280,
+    "height": 277
+  },
+  "/brands/netsec": {
+    "width": 516,
+    "height": 220
+  },
+  "/brands/brand-1": {
+    "width": 256,
+    "height": 256
+  },
+  "/brands/brand-2": {
+    "width": 458,
+    "height": 280
+  },
+  "/brands/brand-3": {
+    "width": 234,
+    "height": 280
+  },
+  "/brands/brand-4": {
+    "width": 759,
+    "height": 200
+  },
+  "/brands/brand-5": {
+    "width": 448,
+    "height": 96
+  },
+  "/brands/brand-6": {
+    "width": 480,
+    "height": 179
+  },
+  "/brands/brand-7": {
+    "width": 432,
+    "height": 120
+  },
+  "/brands/brand-8": {
+    "width": 142,
+    "height": 101
+  },
+  "/brands/brand-9": {
+    "width": 381,
+    "height": 57
+  },
+  "/brands/brand-10": {
+    "width": 719,
+    "height": 240
+  },
+  "/services/ocean-wallpaper": {
+    "width": 539,
+    "height": 960
+  },
+  "/services/parth": {
+    "width": 96,
+    "height": 96
+  },
+  "/reviews/rev-aditya": {
+    "width": 96,
+    "height": 96
+  },
+  "/reviews/rev-suraj": {
+    "width": 96,
+    "height": 96
+  },
+  "/reviews/rev-nitish": {
+    "width": 96,
+    "height": 96
+  },
+  "/reviews/rev-sachin": {
+    "width": 96,
+    "height": 96
+  },
+  "/reviews/rev-samarth": {
+    "width": 96,
+    "height": 96
+  },
+  "/creatives/poster-app": {
+    "width": 480,
+    "height": 853
+  },
+  "/creatives/poster-startup": {
+    "width": 480,
+    "height": 853
+  },
+  "/creatives/poster-software": {
+    "width": 480,
+    "height": 853
+  },
+  "/process-hero-poster": {
+    "width": 1280,
+    "height": 720
+  },
+  "/hero-poster": {
+    "width": 960,
+    "height": 540
+  }
+}

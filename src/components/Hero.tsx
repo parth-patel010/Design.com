@@ -1,4 +1,5 @@
 import React from 'react'
+import { InViewVideo } from './InViewVideo'
 
 interface HeroProps {
   isModalOpen?: boolean;
@@ -8,19 +9,15 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ setIsModalOpen, onSeeOurWork }) => {
   return (
-    <div className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-white pt-16">
-      {/* Background Video (watermark cleanly removed directly from video stream) */}
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="auto"
+    <div id="hero" className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-white pt-16">
+      {/* Poster paints immediately. The file is attached only once the hero is on screen and the page has loaded. */}
+      <InViewVideo
+        poster="/hero-poster.webp"
+        src="/hero-video.mp4"
+        preload="metadata"
+        afterLoad
         className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
-      >
-        <source src="/hero-video.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
+      />
 
       {/* Seamless full-bleed radial overlay (smooth gradient across full screen, no boxes or edges) */}
       <div

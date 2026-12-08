@@ -1,5 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { ArrowRight, Volume2, VolumeX, ExternalLink, Sparkles } from 'lucide-react'
+import { InViewVideo } from './InViewVideo'
+import { OptimizedImage } from './OptimizedImage'
 
 interface VideoCardItem {
   id: string
@@ -23,7 +25,7 @@ const videoCards: VideoCardItem[] = [
     category: 'Mobile & Web Apps',
     ratio: '9:16',
     videoSrc: '/creatives/reel-app.mp4',
-    posterSrc: '/creatives/poster-app.jpg',
+    posterSrc: '/creatives/poster-app.webp',
     metric: 'High-Performance Apps',
     tag: 'APPLICATION DEVELOPMENT • 9:16',
     instagramUrl: 'https://www.instagram.com/reel/DetNy3ySZTq/',
@@ -36,7 +38,7 @@ const videoCards: VideoCardItem[] = [
     category: 'MVP to Scale',
     ratio: '9:16',
     videoSrc: '/creatives/reel-startup.mp4',
-    posterSrc: '/creatives/poster-startup.jpg',
+    posterSrc: '/creatives/poster-startup.webp',
     metric: 'From Idea to Launch',
     tag: 'STARTUP DEVELOPMENT • 9:16',
     instagramUrl: 'https://www.instagram.com/reel/DetQEWWS1-t/',
@@ -50,7 +52,7 @@ const videoCards: VideoCardItem[] = [
     category: 'Enterprise Architecture',
     ratio: '9:16',
     videoSrc: '/creatives/reel-software.mp4',
-    posterSrc: '/creatives/poster-software.jpg',
+    posterSrc: '/creatives/poster-software.webp',
     metric: 'Enterprise Architecture',
     tag: 'SOFTWARE DEVELOPMENT • 9:16',
     instagramUrl: 'https://www.instagram.com/reel/DerNn3vS9Ez/',
@@ -76,15 +78,6 @@ export const CreativeStudioSection: React.FC<CreativeStudioSectionProps> = ({ on
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsWritingActive(true)
-            // Auto play videos safely
-            Object.values(videoRefs.current).forEach((video) => {
-              if (video) {
-                video.muted = true
-                video.play().catch(() => {
-                  // Autoplay policy fallback
-                })
-              }
-            })
           }
         })
       },
@@ -167,7 +160,7 @@ export const CreativeStudioSection: React.FC<CreativeStudioSectionProps> = ({ on
                     transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
                   }}
                 >
-                  <img
+                  <OptimizedImage
                     src="/logo-dark-mode.png"
                     alt="PM Web Solutions"
                     className="h-10 sm:h-12 md:h-14 w-auto object-contain drop-shadow-[0_4px_20px_rgba(0,112,243,0.4)]"
@@ -269,17 +262,13 @@ export const CreativeStudioSection: React.FC<CreativeStudioSectionProps> = ({ on
                       className={`${card.widthClass} aspect-[9/16] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 bg-neutral-900 shadow-2xl relative group hover:border-blue-400/50 hover:shadow-[0_12px_40px_rgba(0,102,255,0.25)] transition-all duration-300`}
                     >
                       {/* HTML5 Autoplaying Muted Video */}
-                      <video
+                      <InViewVideo
                         ref={(el) => {
                           videoRefs.current[card.id] = el
                         }}
                         src={card.videoSrc}
                         poster={card.posterSrc}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        preload="auto"
+                        preload="none"
                         className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                       />
 

@@ -5,6 +5,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { SoftwareArchitectureAnimation } from './SoftwareArchitectureAnimation'
+import { OptimizedImage } from './OptimizedImage'
 
 export const ServicesSection: React.FC = () => {
   // Track expanded explanation state for each card independently
@@ -273,9 +274,8 @@ export const ServicesSection: React.FC = () => {
                   <div className="relative h-[375px] w-full rounded-[1.35rem] bg-neutral-900 overflow-hidden">
                     {/* Ocean waves wallpaper */}
                     <div className="absolute inset-0 overflow-hidden rounded-[1.35rem]">
-                      <img
+                      <OptimizedImage
                         alt="Ocean waves wallpaper"
-                        decoding="async"
                         className="object-cover object-center w-full h-full absolute inset-0 transition-transform duration-700 group-hover/phone:scale-105"
                         src="/services/ocean-wallpaper.jpg"
                       />
@@ -335,12 +335,10 @@ export const ServicesSection: React.FC = () => {
                                   <span className="absolute -right-1 -top-1 z-20 flex h-[14px] min-w-[14px] items-center justify-center rounded-full bg-red-500 px-0.5 text-[8px] font-bold leading-none text-white shadow-sm ring-2 ring-white/90 group-hover/phone:scale-110 group-hover/phone:animate-pulse transition-transform duration-300">
                                     2
                                   </span>
-                                  <img
+                                  <OptimizedImage
                                     alt="Parth"
-                                    loading="lazy"
-                                    width="32"
-                                    height="32"
-                                    decoding="async"
+                                    width={32}
+                                    height={32}
                                     className="size-8 rounded-full object-cover ring-1 ring-white/30"
                                     src="/services/parth.png"
                                   />
@@ -406,7 +404,7 @@ export const ServicesSection: React.FC = () => {
                           >
                             <div className="relative z-0 w-full rounded-xl border border-white/35 bg-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.18)] ring-1 ring-white/15 backdrop-blur-xl backdrop-saturate-150 p-2 flex items-center gap-2">
                               <div className="relative shrink-0 size-8 rounded-full bg-white p-1 flex items-center justify-center ring-1 ring-white/30 shadow-sm overflow-hidden">
-                                <img
+                                <OptimizedImage
                                   src="/logo.png"
                                   alt="PM Web Solutions"
                                   className="w-full h-full object-contain"
@@ -477,8 +475,11 @@ export const ServicesSection: React.FC = () => {
               <img
                 src="/services/ai-development.svg"
                 alt="AI Development Pipeline Architecture"
+                width={600}
+                height={360}
                 className="w-full h-full max-h-[260px] object-contain transition-transform duration-500 ease-out group-hover/ai:scale-[1.03]"
                 loading="lazy"
+                decoding="async"
               />
             </div>
           </div>
@@ -713,7 +714,7 @@ export const ServicesSection: React.FC = () => {
                         role="tab"
                         aria-selected="true"
                       >
-                        <img
+                        <OptimizedImage
                           src="/logo.png"
                           alt="PM"
                           className="h-2.5 w-auto object-contain shrink-0"
@@ -757,7 +758,7 @@ export const ServicesSection: React.FC = () => {
                     <nav className="relative z-10 shrink-0 overflow-hidden px-2 pt-2 pb-1">
                       <div className="flex items-center justify-between overflow-hidden rounded-lg bg-white px-2 py-1.5 shadow-sm shadow-black/5 ring-1 ring-black/5">
                         <a className="flex shrink-0 items-center gap-1" href="#services">
-                          <img
+                          <OptimizedImage
                             src="/logo.png"
                             alt="PM Web Solutions"
                             className="h-2.5 w-auto object-contain shrink-0"

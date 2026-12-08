@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react'
-import lottie, { AnimationItem } from 'lottie-web'
+import type { AnimationItem } from 'lottie-web'
 
 interface SoftwareArchitectureAnimationProps {
   className?: string
@@ -16,27 +16,42 @@ export const SoftwareArchitectureAnimation: React.FC<SoftwareArchitectureAnimati
   const animRef = useRef<AnimationItem | null>(null)
 
   useEffect(() => {
-    if (!containerRef.current) return
+    const el = containerRef.current
+    if (!el) return
+    let cancelled = false
 
-    // Initialize Lottie Web with the downloaded Webflow animation JSON
-    try {
-      animRef.current = lottie.loadAnimation({
-        container: containerRef.current,
-        renderer: 'svg',
-        loop,
-        autoplay,
-        path: '/lottie/software-architecture.json',
-        rendererSettings: {
-          preserveAspectRatio: 'xMidYMid meet',
-          progressiveLoad: true,
-          className: 'w-full h-full object-contain',
-        },
-      })
-    } catch (e) {
-      console.error('Failed to load Lottie animation:', e)
-    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return
+        observer.disconnect()
+        void (async () => {
+          try {
+            const lottie = (await import('lottie-web/build/player/lottie_light')).default
+            if (cancelled || !containerRef.current) return
+            animRef.current = lottie.loadAnimation({
+              container: containerRef.current,
+              renderer: 'svg',
+              loop,
+              autoplay,
+              path: '/lottie/software-architecture.json',
+              rendererSettings: {
+                preserveAspectRatio: 'xMidYMid meet',
+                progressiveLoad: true,
+                className: 'w-full h-full object-contain',
+              },
+            })
+          } catch (e) {
+            console.error('Failed to load Lottie animation:', e)
+          }
+        })()
+      },
+      { rootMargin: '200px' },
+    )
+    observer.observe(el)
 
     return () => {
+      cancelled = true
+      observer.disconnect()
       if (animRef.current) {
         animRef.current.destroy()
         animRef.current = null

@@ -1,4 +1,5 @@
 import React from 'react'
+import { OptimizedImage } from './OptimizedImage'
 
 interface FooterProps {
   onOpenModal?: () => void
@@ -17,7 +18,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               ========================================================================= */}
           <div className="lg:col-span-4 text-left">
             <a href="#" className="inline-block mb-5">
-              <img
+              <OptimizedImage
                 src="/logo-dark-mode.png"
                 alt="PM Web Solutions"
                 className="h-9 sm:h-10 w-auto object-contain drop-shadow-[0_2px_12px_rgba(0,112,243,0.3)]"
