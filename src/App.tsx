@@ -118,19 +118,42 @@ export default function App() {
     )
     observerRef.current = observer
 
-    // Observe all elements with .reveal-on-scroll
+    // Observe .reveal-on-scroll elements that are not visible or observed yet.
+    // Below-the-fold sections are lazy mounted by WhenVisible, so this also runs
+    // whenever new nodes are added to the page (see the MutationObserver below).
+    const observed = new WeakSet<Element>()
     const observeElements = () => {
       const elements = document.querySelectorAll('.reveal-on-scroll:not(.is-visible)')
-      elements.forEach((el) => observer.observe(el))
+      elements.forEach((el) => {
+        if (observed.has(el)) return
+        observed.add(el)
+        const rect = el.getBoundingClientRect()
+        if (rect.height > 0 && rect.top < window.innerHeight && rect.bottom > 0) {
+          // Already on screen when it mounted: reveal it straight away.
+          el.classList.add('is-visible')
+          return
+        }
+        observer.observe(el)
+      })
     }
 
     observeElements()
     const timer = setTimeout(observeElements, 250)
 
+    // Pick up sections that mount later (lazy loaded) and reveal them.
+    let mutationTimer = 0
+    const mutationObserver = new MutationObserver(() => {
+      window.clearTimeout(mutationTimer)
+      mutationTimer = window.setTimeout(observeElements, 50)
+    })
+    mutationObserver.observe(document.body, { childList: true, subtree: true })
+
     return () => {
       destroyed = true
       cancelAnimationFrame(rafId)
       clearTimeout(timer)
+      window.clearTimeout(mutationTimer)
+      mutationObserver.disconnect()
       lenisRef.current?.destroy()
       lenisRef.current = null
       observer.disconnect()
