@@ -1,0 +1,61 @@
+# Fingerprinted Vite output. One Cache-Control per path: Pages joins
+# duplicate Cache-Control rules instead of replacing them.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/brands/*
+  Cache-Control: public, max-age=2592000
+
+/services/*
+  Cache-Control: public, max-age=2592000
+
+/creatives/*
+  Cache-Control: public, max-age=2592000
+
+/reviews/*
+  Cache-Control: public, max-age=2592000
+
+/lottie/*
+  Cache-Control: public, max-age=604800
+
+/hero-video.mp4
+  Cache-Control: public, max-age=2592000
+
+/hero-poster.webp
+  Cache-Control: public, max-age=2592000
+
+/hero-poster.avif
+  Cache-Control: public, max-age=2592000
+
+/process-bg.mp4
+  Cache-Control: public, max-age=2592000
+
+/process-hero-poster.webp
+  Cache-Control: public, max-age=2592000
+
+/process-hero-poster.avif
+  Cache-Control: public, max-age=2592000
+
+/logo.webp
+  Cache-Control: public, max-age=2592000
+
+/logo.avif
+  Cache-Control: public, max-age=2592000
+
+/logo-dark-mode.webp
+  Cache-Control: public, max-age=2592000
+
+/logo-dark-mode.avif
+  Cache-Control: public, max-age=2592000
+
+/og-image.jpg
+  Cache-Control: public, max-age=604800
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600
+
+/robots.txt
+  Cache-Control: public, max-age=3600

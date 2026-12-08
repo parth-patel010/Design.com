@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Share2, Check, ArrowRight, ShieldCheck } from 'lucide-react'
 import reviewsPayload from '../data/google-reviews.json'
+import { OptimizedImage } from './OptimizedImage'
 
 interface ReviewItem {
   id: string
@@ -24,12 +25,11 @@ const ReviewerAvatar: React.FC<{
 
   if (src && !imageError) {
     return (
-      <img
+      <OptimizedImage
         src={src}
         alt={name}
         onError={() => setImageError(true)}
         className={`${className} rounded-full object-cover shrink-0 ring-1 ring-black/5 shadow-2xs`}
-        loading="lazy"
       />
     )
   }

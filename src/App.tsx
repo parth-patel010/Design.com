@@ -1,19 +1,47 @@
-import { useState, useEffect, useRef } from 'react'
-import Lenis from 'lenis'
+import { useState, useEffect, useRef, lazy, Suspense } from 'react'
+import type Lenis from 'lenis'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
-import { ResultsComparison } from './components/ResultsComparison'
-import { TrustedBrands } from './components/TrustedBrands'
-import { ServicesSection } from './components/ServicesSection'
-import { CaseStudiesSection } from './components/CaseStudiesSection'
-import { CreativeStudioSection } from './components/CreativeStudioSection'
-import { GoogleReviewsSection } from './components/GoogleReviewsSection'
-import { ReadyToGrowSection } from './components/ReadyToGrowSection'
-import { Footer } from './components/Footer'
-import { ProcessPage } from './components/ProcessPage'
-import { OurWorkPage } from './components/OurWorkPage'
-import { CareersPage } from './components/CareersPage'
-import { IdeaModal } from './components/IdeaModal'
+import { WhenVisible } from './components/WhenVisible'
+
+const ResultsComparison = lazy(() =>
+  import('./components/ResultsComparison').then((m) => ({ default: m.ResultsComparison })),
+)
+const TrustedBrands = lazy(() =>
+  import('./components/TrustedBrands').then((m) => ({ default: m.TrustedBrands })),
+)
+const ServicesSection = lazy(() =>
+  import('./components/ServicesSection').then((m) => ({ default: m.ServicesSection })),
+)
+const CaseStudiesSection = lazy(() =>
+  import('./components/CaseStudiesSection').then((m) => ({ default: m.CaseStudiesSection })),
+)
+const CreativeStudioSection = lazy(() =>
+  import('./components/CreativeStudioSection').then((m) => ({ default: m.CreativeStudioSection })),
+)
+const GoogleReviewsSection = lazy(() =>
+  import('./components/GoogleReviewsSection').then((m) => ({ default: m.GoogleReviewsSection })),
+)
+const ReadyToGrowSection = lazy(() =>
+  import('./components/ReadyToGrowSection').then((m) => ({ default: m.ReadyToGrowSection })),
+)
+const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })))
+const ProcessPage = lazy(() =>
+  import('./components/ProcessPage').then((m) => ({ default: m.ProcessPage })),
+)
+const OurWorkPage = lazy(() =>
+  import('./components/OurWorkPage').then((m) => ({ default: m.OurWorkPage })),
+)
+const CareersPage = lazy(() =>
+  import('./components/CareersPage').then((m) => ({ default: m.CareersPage })),
+)
+const IdeaModal = lazy(() =>
+  import('./components/IdeaModal').then((m) => ({ default: m.IdeaModal })),
+)
+
+const HOME_TITLE = 'PM Web Solutions | Web & App Development, Vadodara'
+const HOME_DESCRIPTION =
+  'PM Web Solutions designs and builds websites, mobile apps, and custom software for businesses in Vadodara and worldwide. From strategy through launch day.'
 
 export default function App() {
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -28,7 +56,7 @@ export default function App() {
   })
 
   const observerRef = useRef<IntersectionObserver | null>(null)
-  const lenisRef = useRef<Lenis | null>(null)
+  const lenisRef = useRef<InstanceType<typeof Lenis> | null>(null)
 
   // Listen to hash changes for browser back/forward and direct links
   useEffect(() => {
@@ -48,25 +76,30 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleHashChange)
   }, [])
 
-  // Initialize Lenis smooth scroll and parallax
+  // Initialize Lenis smooth scroll and parallax after the first paint.
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1.0,
-      touchMultiplier: 1.0,
+    let destroyed = false
+    let rafId = 0
+
+    void import('lenis').then(({ default: LenisRuntime }) => {
+      if (destroyed) return
+      const lenis = new LenisRuntime({
+        duration: 1.2,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
+        smoothWheel: true,
+        wheelMultiplier: 1.0,
+        touchMultiplier: 1.0,
+      })
+      lenisRef.current = lenis
+
+      const raf = (time: number) => {
+        lenis.raf(time)
+        rafId = requestAnimationFrame(raf)
+      }
+      rafId = requestAnimationFrame(raf)
     })
-    lenisRef.current = lenis
-
-    function raf(time: number) {
-      lenis.raf(time)
-      requestAnimationFrame(raf)
-    }
-
-    const rafId = requestAnimationFrame(raf)
 
     // Global one-time slide-up on scroll observer
     const observer = new IntersectionObserver(
@@ -95,9 +128,11 @@ export default function App() {
     const timer = setTimeout(observeElements, 250)
 
     return () => {
+      destroyed = true
       cancelAnimationFrame(rafId)
       clearTimeout(timer)
-      lenis.destroy()
+      lenisRef.current?.destroy()
+      lenisRef.current = null
       observer.disconnect()
     }
   }, [])
@@ -116,26 +151,22 @@ export default function App() {
 
   // Dynamic Page-Level SEO Metadata
   useEffect(() => {
-    let title = 'PM Web Solutions — Full-Stack Digital Product, Web & App Development Agency'
-    let description =
-      'PM Web Solutions is an industry-leading digital product agency. We engineer high-performance web applications, mobile apps, enterprise POS, and scalable growth systems.'
-    let canonical = 'https://pmwebsolutions.com/'
+    let title = HOME_TITLE
+    let description = HOME_DESCRIPTION
+    const canonical = 'https://pmwebsolutions.com/'
 
     if (currentPage === 'process') {
       title = 'Our Process — PM Web Solutions | 4-Step Agile Engineering & Sprints'
       description =
         'Explore PM Web Solutions agile product methodology: Strategy, 3D Prototype & Architecture, Rapid Sprints, and Enterprise Launch.'
-      canonical = 'https://pmwebsolutions.com/#process'
     } else if (currentPage === 'work') {
       title = 'Our Work & Case Studies — PM Web Solutions | 11+ Shipped Applications'
       description =
         'Explore client applications built by PM Web Solutions: PashuCare, Eatnsay POS, Evegah, Platinum Fitness, DeviceKart, and more.'
-      canonical = 'https://pmwebsolutions.com/#work'
     } else if (currentPage === 'careers') {
       title = 'Careers & Internships — PM Web Solutions | Sales & Software Engineering'
       description =
         'Join PM Web Solutions as a Sales Executive (10-30% project margin) or Software Developer Intern (₹5,000 for 3 months with verified certificate and live client projects).'
-      canonical = 'https://pmwebsolutions.com/#careers'
     }
 
     document.title = title
@@ -203,22 +234,28 @@ export default function App() {
       />
 
       {currentPage === 'process' ? (
-        <ProcessPage
-          onOpenModal={() => setIsModalOpen(true)}
-          onNavigateHome={(sectionId) => handleNavigate('home', sectionId)}
-          onSeeOurWork={() => handleNavigate('work')}
-          onNavigate={handleNavigate}
-        />
+        <Suspense fallback={null}>
+          <ProcessPage
+            onOpenModal={() => setIsModalOpen(true)}
+            onNavigateHome={(sectionId) => handleNavigate('home', sectionId)}
+            onSeeOurWork={() => handleNavigate('work')}
+            onNavigate={handleNavigate}
+          />
+        </Suspense>
       ) : currentPage === 'work' ? (
-        <OurWorkPage
-          onOpenModal={() => setIsModalOpen(true)}
-          onNavigate={handleNavigate}
-        />
+        <Suspense fallback={null}>
+          <OurWorkPage
+            onOpenModal={() => setIsModalOpen(true)}
+            onNavigate={handleNavigate}
+          />
+        </Suspense>
       ) : currentPage === 'careers' ? (
-        <CareersPage
-          onOpenModal={() => setIsModalOpen(true)}
-          onNavigate={handleNavigate}
-        />
+        <Suspense fallback={null}>
+          <CareersPage
+            onOpenModal={() => setIsModalOpen(true)}
+            onNavigate={handleNavigate}
+          />
+        </Suspense>
       ) : (
         <div className="bg-white">
           <Hero
@@ -226,27 +263,62 @@ export default function App() {
             setIsModalOpen={setIsModalOpen}
             onSeeOurWork={() => handleNavigate('work')}
           />
-          
-          <ResultsComparison onOpenModal={() => setIsModalOpen(true)} />
 
-          <TrustedBrands />
+          <WhenVisible>
+            <Suspense fallback={null}>
+              <ResultsComparison onOpenModal={() => setIsModalOpen(true)} />
+            </Suspense>
+          </WhenVisible>
 
-          <ServicesSection />
+          <WhenVisible>
+            <Suspense fallback={null}>
+              <TrustedBrands />
+            </Suspense>
+          </WhenVisible>
 
-          <CaseStudiesSection onOpenModal={() => setIsModalOpen(true)} />
+          <WhenVisible>
+            <Suspense fallback={null}>
+              <ServicesSection />
+            </Suspense>
+          </WhenVisible>
 
-          <CreativeStudioSection onOpenModal={() => setIsModalOpen(true)} />
+          <WhenVisible>
+            <Suspense fallback={null}>
+              <CaseStudiesSection onOpenModal={() => setIsModalOpen(true)} />
+            </Suspense>
+          </WhenVisible>
 
-          <GoogleReviewsSection />
+          <WhenVisible>
+            <Suspense fallback={null}>
+              <CreativeStudioSection onOpenModal={() => setIsModalOpen(true)} />
+            </Suspense>
+          </WhenVisible>
 
-          <ReadyToGrowSection onOpenModal={() => setIsModalOpen(true)} />
+          <WhenVisible>
+            <Suspense fallback={null}>
+              <GoogleReviewsSection />
+            </Suspense>
+          </WhenVisible>
 
-          <Footer onOpenModal={() => setIsModalOpen(true)} onNavigate={handleNavigate} />
+          <WhenVisible>
+            <Suspense fallback={null}>
+              <ReadyToGrowSection onOpenModal={() => setIsModalOpen(true)} />
+            </Suspense>
+          </WhenVisible>
+
+          <WhenVisible>
+            <Suspense fallback={null}>
+              <Footer onOpenModal={() => setIsModalOpen(true)} onNavigate={handleNavigate} />
+            </Suspense>
+          </WhenVisible>
         </div>
       )}
 
-      {/* Global Interactive Idea / Strategy Meeting Modal */}
-      <IdeaModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+      {isModalOpen && (
+        <Suspense fallback={null}>
+          <IdeaModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+        </Suspense>
+      )}
     </main>
   )
 }

@@ -1,5 +1,7 @@
-import React, { useRef, useEffect } from 'react'
+import React from 'react'
 import { ChevronRight } from 'lucide-react'
+import { InViewVideo } from './InViewVideo'
+import { OptimizedImage } from './OptimizedImage'
 import { ReadyToGrowSection } from './ReadyToGrowSection'
 import { Footer } from './Footer'
 import { ScrollStoryStage } from './ScrollStoryStage'
@@ -17,17 +19,6 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({
   onSeeOurWork,
   onNavigate,
 }) => {
-  const videoRef = useRef<HTMLVideoElement>(null)
-
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.muted = true
-      videoRef.current.play().catch(() => {
-        // Autoplay policy fallback
-      })
-    }
-  }, [])
-
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id)
     if (el) {
@@ -43,15 +34,10 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({
       <section className="relative min-h-[92vh] flex flex-col justify-between items-center text-center overflow-hidden px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         {/* Cinematic Video Background */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          <video
-            ref={videoRef}
+          <InViewVideo
             src="/process-bg.mp4"
-            poster="/process-hero-poster.jpg"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
+            poster="/process-hero-poster.webp"
+            preload="none"
             className="w-full h-full object-cover object-center opacity-60 scale-105 transform motion-safe:transition-transform motion-safe:duration-1000"
           />
           {/* Deep Dark Vignette Overlay for Crisp Readability */}
@@ -75,9 +61,10 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({
           {/* PM Web Solutions Logo */}
           <div className="mb-6 sm:mb-8 inline-flex items-center justify-center">
             <div className="relative inline-flex items-center py-1 px-2 group">
-              <img
+              <OptimizedImage
                 src="/logo-dark-mode.png"
                 alt="PM Web Solutions"
+                loading="eager"
                 className="h-10 sm:h-12 md:h-14 w-auto object-contain drop-shadow-[0_4px_24px_rgba(0,112,243,0.5)]"
               />
             </div>
